@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX IRON & ATHLETICS | Elite Performance & Strength Club</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Oswald for athletic headings & Inter for clean readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp athletic & UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0D10',
+            surface: '#14181F',
+            surfaceLight: '#1C222D',
+            volt: '#CCFF00',
+            voltHover: '#B5E600',
+            blaze: '#FF5500',
+            blazeHover: '#E04B00',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base dark styling and custom scrollbar */
+    body {
+      background-color: #0B0D10;
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0D10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272E3B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #CCFF00;
+    }
+
+    /* Page transition animation */
+    .page-section {
+      display: none;
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle athletic grid overlay */
+    .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Glow effects */
+    .volt-glow {
+      box-shadow: 0 0 25px rgba(204, 255, 0, 0.22);
+    }
+    .blaze-glow {
+      box-shadow: 0 0 25px rgba(255, 85, 0, 0.25);
+    }
+
+    /* Custom Form Inputs */
+    .apex-input {
+      background-color: #0B0D10;
+      border: 1px solid #2A3241;
+      color: #F9FAFB;
+      transition: all 0.2s ease;
+    }
+    .apex-input:focus {
+      outline: none;
+      border-color: #CCFF00;
+      box-shadow: 0 0 0 3px rgba(204, 255, 0, 0.15);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-obsidian text-gray-100 selection:bg-volt selection:text-obsidian">
+
+  <!-- ==================== TOP UTILITY BAR ==================== -->
+  <div class="bg-surface border-b border-gray-800/80 text-xs py-2 px-4 hidden md:block">
+    <div class="max-w-7xl mx-auto flex justify-between items-center text-gray-400">
+      <div class="flex items-center space-x-6">
+        <span><i class="fa-solid fa-location-dot text-volt mr-1.5"></i> 740 Ironworks Blvd, Athletic District, NY 10013</span>
+        <span><i class="fa-solid fa-clock text-volt mr-1.5"></i> Open 24/7 for Members | Staffed 5:00 AM – 11:00 PM</span>
+      </div>
+      <div class="flex items-center space-x-5">
+        <a href="#contact" onclick="navigateTo('contact')" class="hover:text-volt transition"><i class="fa-solid fa-phone text-blaze mr-1.5"></i> +1 (212) 555-0194</a>
+        <span class="text-gray-600">|</span>
+        <span class="text-volt font-semibold tracking-wider uppercase">Free 3-Day All-Access Trial Available</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER & NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Brand Logo -->
+        <a href="#home" onclick="navigateTo('home')" class="flex items-center space-x-3 group">
+          <div class="w-11 h-11 rounded-xl bg-volt flex items-center justify-center text-obsidian font-display font-bold text-2xl transform group-hover:rotate-3 transition shadow-lg">
+            <i class="fa-solid fa-dumbbell"></i>
+          </div>
+          <div>
+            <span class="font-display text-2xl font-bold tracking-wider text-white block leading-none">
+              APEX <span class="text-volt">IRON</span>
+            </span>
+            <span class="text-[10px] tracking-[0.25em] text-gray-400 uppercase font-semibold block mt-0.5">
+              & Athletics Club
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation (All 7 Pages) -->
+        <nav class="hidden lg:flex items-center space-x-1" id="desktop-nav">
+          <button data-page="home" onclick="navigateTo('home')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold uppercase tracking-wider transition text-volt bg-surfaceLight">Home</button>
+          <button data-page="about" onclick="navigateTo('about')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-surface transition">About</button>
+          <button data-page="services" onclick="navigateTo('services')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-surface transition">Services</button>
+          <button data-page="trainers" onclick="navigateTo('trainers')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-surface transition">Trainers</button>
+          <button data-page="membership" onclick="navigateTo('membership')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-surface transition">Membership</button>
+          <button data-page="contact" onclick="navigateTo('contact')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-surface transition">Contact</button>
+        </nav>
+
+        <!-- Primary CTA + Mobile Hamburger -->
+        <div class="flex items-center space-x-3">
+          <button onclick="navigateTo('join')" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-xl bg-volt hover:bg-voltHover text-obsidian font-display font-bold uppercase tracking-wider text-sm transition transform hover:-translate-y-0.5 volt-glow">
+            <span>Join Now</span>
+            <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-surface border border-gray-800 text-gray-200 hover:text-volt focus:outline-none" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface border-b border-gray-800 px-4 pt-3 pb-6 space-y-2">
+      <button data-page="home" onclick="navigateTo('home')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider bg-surfaceLight text-volt">1. Home (index.html)</button>
+      <button data-page="about" onclick="navigateTo('about')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider text-gray-300 hover:bg-surfaceLight">2. About Us (about.html)</button>
+      <button data-page="services" onclick="navigateTo('services')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider text-gray-300 hover:bg-surfaceLight">3. Services & Schedule (services.html)</button>
+      <button data-page="trainers" onclick="navigateTo('trainers')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider text-gray-300 hover:bg-surfaceLight">4. Elite Trainers (trainers.html)</button>
+      <button data-page="membership" onclick="navigateTo('membership')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider text-gray-300 hover:bg-surfaceLight">5. Membership Plans (membership.html)</button>
+      <button data-page="join" onclick="navigateTo('join')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider text-gray-300 hover:bg-surfaceLight">6. Join / Register (join.html)</button>
+      <button data-page="contact" onclick="navigateTo('contact')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider text-gray-300 hover:bg-surfaceLight">7. Contact & Map (contact.html)</button>
+    </div>
+  </header>
+
+  <!-- Active File Indicator Breadcrumb (Shows user which page file is active) -->
+  <div class="bg-surface/60 border-b border-gray-800/70 py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center space-x-2 text-gray-400">
+        <span class="inline-block w-2 h-2 rounded-full bg-volt animate-pulse"></span>
+        <span>Active Page View:</span>
+        <code id="active-file-badge" class="px-2 py-0.5 rounded bg-obsidian border border-gray-700 text-volt font-mono font-semibold">index.html</code>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-gray-500 hidden sm:inline">Quick Page Switcher:</span>
+        <button onclick="navigateTo('home')" class="px-2 py-0.5 rounded bg-surfaceLight hover:text-volt text-gray-300 transition">Home</button>
+        <button onclick="navigateTo('about')" class="px-2 py-0.5 rounded bg-surfaceLight hover:text-volt text-gray-300 transition">About</button>
+        <button onclick="navigateTo('services')" class="px-2 py-0.5 rounded bg-surfaceLight hover:text-volt text-gray-300 transition">Services</button>
+        <button onclick="navigateTo('trainers')" class="px-2 py-0.5 rounded bg-surfaceLight hover:text-volt text-gray-300 transition">Trainers</button>
+        <button onclick="navigateTo('membership')" class="px-2 py-0.5 rounded bg-surfaceLight hover:text-volt text-gray-300 transition">Membership</button>
+        <button onclick="navigateTo('join')" class="px-2 py-0.5 rounded bg-surfaceLight hover:text-volt text-gray-300 transition">Join</button>
+        <button onclick="navigateTo('contact')" class="px-2 py-0.5 rounded bg-surfaceLight hover:text-volt text-gray-300 transition">Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="flex-grow">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: HOME (index.html)                                             -->
+    <!-- ===================================================================== -->
+    <section id="page-home" class="page-section active">
+      <!-- Hero Welcome Banner -->
+      <div class="relative overflow-hidden bg-grid-pattern border-b border-gray-800">
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/60 z-10"></div>
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80"
+             onerror="this.src='https://placehold.co/1920x900/14181F/CCFF00?text=APEX+IRON+%26+ATHLETICS'"
+             alt="Apex Iron Gym Floor"
+             class="absolute inset-0 w-full h-full object-cover object-center opacity-40" />
+
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-surface/90 border border-volt/40 text-volt text-xs font-bold uppercase tracking-widest mb-6">
+              <i class="fa-solid fa-bolt"></i>
+              <span>Voted #1 Strength & Performance Facility 2026</span>
+            </div>
+
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display font-bold uppercase text-white leading-[1.05] mb-6">
+              FORGE UNSTOPPABLE <span class="text-volt">STRENGTH</span>. REDEFINE YOUR LIMITS.
+            </h1>
+
+            <p class="text-lg sm:text-xl text-gray-300 leading-relaxed mb-8 max-w-2xl">
+              Welcome to <strong class="text-white">APEX IRON & ATHLETICS</strong>—a 25,000 sq. ft. high-performance training sanctuary engineered for serious lifters, endurance athletes, and everyday warriors seeking transformative results.
+            </p>
+
+            <div class="flex flex-wrap gap-4 mb-14">
+              <button onclick="navigateTo('join')" class="px-8 py-4 rounded-xl bg-volt hover:bg-voltHover text-obsidian font-display font-bold text-lg uppercase tracking-wider transition transform hover:-translate-y-0.5 volt-glow flex items-center">
+                <span>Start Your Membership</span>
+                <i class="fa-solid fa-arrow-right ml-2.5"></i>
+              </button>
+              <button onclick="navigateTo('services')" class="px-8 py-4 rounded-xl bg-surface/90 hover:bg-surfaceLight border border-gray-700 text-white font-display font-bold text-lg uppercase tracking-wider transition flex items-center">
+                <i class="fa-solid fa-dumbbell text-blaze mr-2.5"></i>
+                <span>Explore Training Programs</span>
+              </button>
+            </div>
+
+            <!-- Key Facility Metrics Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 border-t border-gray-800/90">
+              <div class="bg-surface/80 backdrop-blur p-4 rounded-xl border border-gray-800">
+                <div class="text-3xl font-display font-bold text-volt">25,000</div>
+                <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Sq. Ft. Training Floor</div>
+              </div>
+              <div class="bg-surface/80 backdrop-blur p-4 rounded-xl border border-gray-800">
+                <div class="text-3xl font-display font-bold text-white">40+</div>
+                <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Certified Elite Coaches</div>
+              </div>
+              <div class="bg-surface/80 backdrop-blur p-4 rounded-xl border border-gray-800">
+                <div class="text-3xl font-display font-bold text-blaze">24 / 7</div>
+                <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Biometric Member Access</div>
+              </div>
+              <div class="bg-surface/80 backdrop-blur p-4 rounded-xl border border-gray-800">
+                <div class="text-3xl font-display font-bold text-volt">85+</div>
+                <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Weekly Group Classes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Short Club Introduction & Philosophy -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <span class="text-blaze font-bold uppercase tracking-widest text-sm">More Than Just Iron</span>
+            <h2 class="text-4xl sm:text-5xl font-display font-bold uppercase text-white leading-tight">
+              ENGINEERED FOR PEAK HUMAN PERFORMANCE
+            </h2>
+            <p class="text-gray-300 leading-relaxed">
+              Unlike overcrowded commercial chain gyms with broken cables and zero coaching accountability, Apex Iron & Athletics was built from the ground up by sports scientists, competitive powerlifters, and endurance coaches.
+            </p>
+            <p class="text-gray-400 leading-relaxed">
+              Every square foot is purposefully zoned: calibrated competition kilo plates, competition-grade Eleiko & Rogue racks, a 45-yard indoor sprint turf, metabolic conditioning rigs, and a clinical sports recovery lounge with infrared saunas and cold plunges.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="flex items-start space-x-3">
+                <i class="fa-solid fa-circle-check text-volt text-lg mt-1"></i>
+                <div>
+                  <h4 class="font-bold text-white">Zero Wait Times</h4>
+                  <p class="text-xs text-gray-400">18 power racks & 12 Olympic platforms eliminate bottlenecks.</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-3">
+                <i class="fa-solid fa-circle-check text-volt text-lg mt-1"></i>
+                <div>
+                  <h4 class="font-bold text-white">Data-Driven Progress</h4>
+                  <p class="text-xs text-gray-400">Complimentary InBody 770 body composition scans every month.</p>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4">
+              <button onclick="navigateTo('about')" class="text-volt hover:text-white font-display font-bold uppercase tracking-wider text-sm inline-flex items-center transition">
+                <span>Read Our Full Story & Opening Hours</span>
+                <i class="fa-solid fa-arrow-right ml-2"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 relative">
+            <div class="rounded-2xl overflow-hidden border border-gray-800 shadow-2xl">
+              <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=80"
+                   onerror="this.src='https://placehold.co/1000x700/14181F/CCFF00?text=Strength+Training+Zone'"
+                   alt="Athlete lifting weights"
+                   class="w-full h-[420px] object-cover" />
+            </div>
+            <div class="bg-surface border border-gray-700 p-5 rounded-2xl shadow-xl max-w-xs sm:absolute -bottom-6 -left-6 mt-4 sm:mt-0">
+              <div class="flex items-center space-x-3 mb-2">
+                <div class="w-10 h-10 rounded-full bg-blaze/20 text-blaze flex items-center justify-center">
+                  <i class="fa-solid fa-fire-flame-curved"></i>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-white text-lg">4.9 / 5.0 RATING</div>
+                  <div class="text-xs text-gray-400">Based on 1,420+ Verified Members</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Facilities Grid (6 Comprehensive Zones) -->
+      <div class="bg-surface/50 border-y border-gray-800 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-volt font-bold uppercase tracking-widest text-sm">World-Class Infrastructure</span>
+            <h2 class="text-4xl sm:text-5xl font-display font-bold uppercase text-white mt-2">KEY TRAINING FACILITIES</h2>
+            <p class="text-gray-400 mt-3">Six specialized zones equipped with tournament-grade gear to support strength, hypertrophy, endurance, and cellular recovery.</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Facility 1 -->
+            <div class="bg-surface border border-gray-800 hover:border-volt/60 rounded-2xl p-7 transition group">
+              <div class="w-14 h-14 rounded-xl bg-volt/10 text-volt flex items-center justify-center text-2xl mb-5 group-hover:bg-volt group-hover:text-obsidian transition">
+                <i class="fa-solid fa-weight-hanging"></i>
+              </div>
+              <h3 class="text-2xl font-display font-bold uppercase text-white mb-2">Olympic & Powerlifting Hall</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                18 competition power racks, 12 oak-insert lifting platforms, calibrated Eleiko kilo plates, competition benches, specialty bars (trap, safety squat, Swiss), and dumbbells up to 150 lbs.
+              </p>
+              <span class="text-xs font-semibold text-volt uppercase tracking-wider">Chalk-Friendly • Competition Spec</span>
+            </div>
+
+            <!-- Facility 2 -->
+            <div class="bg-surface border border-gray-800 hover:border-blaze/60 rounded-2xl p-7 transition group">
+              <div class="w-14 h-14 rounded-xl bg-blaze/10 text-blaze flex items-center justify-center text-2xl mb-5 group-hover:bg-blaze group-hover:text-white transition">
+                <i class="fa-solid fa-person-running"></i>
+              </div>
+              <h3 class="text-2xl font-display font-bold uppercase text-white mb-2">45-Yard Athletic Turf Arena</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                Shock-absorbing sprint turf outfitted with weighted prowler sleds, battle ropes, plyometric boxes, kettlebells up to 48kg, sandbags, and a 40-foot monkey-bar functional rig.
+              </p>
+              <span class="text-xs font-semibold text-blaze uppercase tracking-wider">HYROX & Sprint Conditioning</span>
+            </div>
+
+            <!-- Facility 3 -->
+            <div class="bg-surface border border-gray-800 hover:border-volt/60 rounded-2xl p-7 transition group">
+              <div class="w-14 h-14 rounded-xl bg-volt/10 text-volt flex items-center justify-center text-2xl mb-5 group-hover:bg-volt group-hover:text-obsidian transition">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <h3 class="text-2xl font-display font-bold uppercase text-white mb-2">Metabolic Cardio Deck</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                Concept2 RowErgs, SkiErgs, BikeErgs, Assault AirBikes, Woodway curved non-motorized treadmills, StairMaster Gauntlets, and real-time heart-rate zone telemetry screens.
+              </p>
+              <span class="text-xs font-semibold text-volt uppercase tracking-wider">VO2 Max & Endurance Lab</span>
+            </div>
+
+            <!-- Facility 4 -->
+            <div class="bg-surface border border-gray-800 hover:border-blaze/60 rounded-2xl p-7 transition group">
+              <div class="w-14 h-14 rounded-xl bg-blaze/10 text-blaze flex items-center justify-center text-2xl mb-5 group-hover:bg-blaze group-hover:text-white transition">
+                <i class="fa-solid fa-snowflake"></i>
+              </div>
+              <h3 class="text-2xl font-display font-bold uppercase text-white mb-2">Contrast Recovery & Cryo Spa</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                Accelerate muscle repair with 39°F cold plunge tubs, full-spectrum Finnish cedar saunas, Normatec compression boots, and percussion therapy stations.
+              </p>
+              <span class="text-xs font-semibold text-blaze uppercase tracking-wider">Included in Quarterly & Yearly</span>
+            </div>
+
+            <!-- Facility 5 -->
+            <div class="bg-surface border border-gray-800 hover:border-volt/60 rounded-2xl p-7 transition group">
+              <div class="w-14 h-14 rounded-xl bg-volt/10 text-volt flex items-center justify-center text-2xl mb-5 group-hover:bg-volt group-hover:text-obsidian transition">
+                <i class="fa-solid fa-spa"></i>
+              </div>
+              <h3 class="text-2xl font-display font-bold uppercase text-white mb-2">Mind-Body & Combat Studio</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                Acoustically isolated hardwood studio hosting heated Vinyasa yoga, mobility flow, breathwork, and heavy-bag technical boxing conditioning classes.
+              </p>
+              <span class="text-xs font-semibold text-volt uppercase tracking-wider">85+ Weekly Instructor Classes</span>
+            </div>
+
+            <!-- Facility 6 -->
+            <div class="bg-surface border border-gray-800 hover:border-blaze/60 rounded-2xl p-7 transition group">
+              <div class="w-14 h-14 rounded-xl bg-blaze/10 text-blaze flex items-center justify-center text-2xl mb-5 group-hover:bg-blaze group-hover:text-white transition">
+                <i class="fa-solid fa-blender"></i>
+              </div>
+              <h3 class="text-2xl font-display font-bold uppercase text-white mb-2">Apex Fuel Bar & Executive Lockers</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                Organic whey & plant isolate shakes, cold-pressed electrolytes, espresso bar, plus luxury spa-grade locker rooms with digital locks, towel service, and rain showers.
+              </p>
+              <span class="text-xs font-semibold text-blaze uppercase tracking-wider">Complimentary Towel Service</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Member Testimonials -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+          <div>
+            <span class="text-blaze font-bold uppercase tracking-widest text-sm">Real Transformations</span>
+            <h2 class="text-4xl font-display font-bold uppercase text-white mt-1">MEMBER RESULTS</h2>
+          </div>
+          <button onclick="navigateTo('membership')" class="mt-4 md:mt-0 px-6 py-3 rounded-xl bg-surface hover:bg-surfaceLight border border-gray-700 text-volt font-display font-bold uppercase tracking-wider text-sm transition">
+            Compare Membership Plans <i class="fa-solid fa-arrow-right ml-2"></i>
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-surface border border-gray-800 rounded-2xl p-6">
+            <div class="flex text-volt text-sm mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-300 text-sm italic leading-relaxed mb-5">
+              "I added 95 lbs to my deadlift in 6 months while dropping 7% body fat. Having calibrated plates, zero waiting for racks, and coaches who actually understand biomechanics changed everything."
+            </p>
+            <div class="flex items-center space-x-3 border-t border-gray-800 pt-4">
+              <div class="w-10 h-10 rounded-full bg-volt/20 text-volt font-bold flex items-center justify-center">MR</div>
+              <div>
+                <div class="font-bold text-white text-sm">Marcus Reynolds</div>
+                <div class="text-xs text-gray-400">Yearly Member • -22 lbs Fat / +95 lb Deadlift</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-gray-800 rounded-2xl p-6">
+            <div class="flex text-volt text-sm mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-300 text-sm italic leading-relaxed mb-5">
+              "The HYROX turf sessions and infrared sauna recovery lounge helped me shave 11 minutes off my half-marathon PR. The community here pushes you without any ego."
+            </p>
+            <div class="flex items-center space-x-3 border-t border-gray-800 pt-4">
+              <div class="w-10 h-10 rounded-full bg-blaze/20 text-blaze font-bold flex items-center justify-center">EL</div>
+              <div>
+                <div class="font-bold text-white text-sm">Elena Lin</div>
+                <div class="text-xs text-gray-400">Quarterly Member • Endurance Athlete</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-gray-800 rounded-2xl p-6">
+            <div class="flex text-volt text-sm mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-300 text-sm italic leading-relaxed mb-5">
+              "As a complete beginner, I was intimidated by lifting weights. My Apex personal trainer built my confidence from day one. Best investment I have ever made in my health."
+            </p>
+            <div class="flex items-center space-x-3 border-t border-gray-800 pt-4">
+              <div class="w-10 h-10 rounded-full bg-volt/20 text-volt font-bold flex items-center justify-center">DK</div>
+              <div>
+                <div class="font-bold text-white text-sm">Devon Kapoor</div>
+                <div class="text-xs text-gray-400">VIP All-Access Member • 14 Months</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Call-to-Action Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="rounded-3xl bg-gradient-to-r from-volt to-[#99CC00] p-8 sm:p-12 text-obsidian flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
+          <div class="max-w-2xl">
+            <span class="uppercase font-extrabold tracking-widest text-xs bg-obsidian text-volt px-3 py-1 rounded-full">Limited New Member Intake</span>
+            <h2 class="text-3xl sm:text-5xl font-display font-bold uppercase mt-3 leading-tight">
+              READY TO CLAIM YOUR SPOT ON THE FLOOR?
+            </h2>
+            <p class="text-obsidian/85 font-medium mt-2">
+              Register online in 60 seconds and receive a complimentary 1-on-1 Movement Assessment + InBody 770 Composition Scan ($120 value).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-4 shrink-0">
+            <button onclick="navigateTo('join')" class="px-8 py-4 rounded-xl bg-obsidian hover:bg-gray-900 text-volt font-display font-bold uppercase tracking-wider text-lg transition shadow-xl">
+              Register Today
+            </button>
+            <button onclick="navigateTo('contact')" class="px-6 py-4 rounded-xl border-2 border-obsidian text-obsidian hover:bg-obsidian/10 font-display font-bold uppercase tracking-wider text-lg transition">
+              Book Free Tour
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: ABOUT (about.html)                                            -->
+    <!-- ===================================================================== -->
+    <section id="page-about" class="page-section">
+      <!-- Page Banner -->
+      <div class="bg-surface border-b border-gray-800 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-volt font-bold uppercase tracking-widest text-sm">Our Heritage & Philosophy</span>
+          <h1 class="text-4xl sm:text-6xl font-display font-bold uppercase text-white mt-2">ABOUT APEX IRON & ATHLETICS</h1>
+          <p class="text-gray-400 max-w-3xl mt-4 text-lg">
+            Founded in 2014 with a single warehouse rack and an uncompromising vision: to bridge the gap between elite Olympic sports performance centers and everyday fitness enthusiasts.
+          </p>
+        </div>
+      </div>
+
+      <!-- Gym Introduction & Mission -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+          <div class="space-y-6">
+            <h2 class="text-3xl font-display font-bold uppercase text-white">OUR INTRODUCTION & STORY</h2>
+            <p class="text-gray-300 leading-relaxed">
+              <strong class="text-white">Apex Iron & Athletics</strong> began over 12 years ago when former collegiate strength coach Victor Vance and Olympic track physiologist Dr. Maya Lin grew frustrated with the state of modern gyms. Commercial clubs prioritized rows of televisions and restrictive contracts over proper biomechanics, quality barbells, and genuine coaching.
+            </p>
+            <p class="text-gray-300 leading-relaxed">
+              What started as a 4,500 sq. ft. garage facility for dedicated powerlifters and runners has evolved into a flagship <strong class="text-volt">25,000 sq. ft. athletic campus</strong> serving over 2,400 active members—from first-time gym-goers learning how to squat safely to professional athletes preparing for international competition.
+            </p>
+
+            <!-- Mission & Vision Cards -->
+            <div class="grid sm:grid-cols-2 gap-4 pt-4">
+              <div class="bg-surface border-l-4 border-volt p-5 rounded-r-xl">
+                <h3 class="font-display font-bold text-xl uppercase text-white mb-2">Our Core Mission</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                  To empower every individual with evidence-based strength programming, tournament-grade equipment, and relentless community support so they build lifelong resilience.
+                </p>
+              </div>
+              <div class="bg-surface border-l-4 border-blaze p-5 rounded-r-xl">
+                <h3 class="font-display font-bold text-xl uppercase text-white mb-2">Our Training Standard</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                  Zero gimmicks, zero intimidation. We measure success through progressive overload, pain-free mobility, cardiovascular longevity, and sustainable habits.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12+ Years Experience & Milestones Timeline -->
+          <div class="bg-surface border border-gray-800 rounded-2xl p-8">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <span class="text-blaze text-xs font-bold uppercase tracking-widest">Proven Track Record</span>
+                <h2 class="text-3xl font-display font-bold uppercase text-white">12+ YEARS OF EXCELLENCE</h2>
+              </div>
+              <div class="px-4 py-2 rounded-xl bg-volt text-obsidian font-display font-bold text-2xl">
+                EST. 2014
+              </div>
+            </div>
+
+            <div class="space-y-6 border-l-2 border-gray-700 ml-3 pl-6 relative">
+              <div class="relative">
+                <span class="w-3.5 h-3.5 rounded-full bg-volt absolute -left-[31px] top-1.5 ring-4 ring-obsidian"></span>
+                <div class="text-xs font-bold text-volt uppercase">2014 — The Foundation</div>
+                <h4 class="font-bold text-white text-base">First Strength Warehouse Opens</h4>
+                <p class="text-sm text-gray-400 mt-1">Opened our doors with 6 power racks, calibrated plates, and 120 founding members.</p>
+              </div>
+              <div class="relative">
+                <span class="w-3.5 h-3.5 rounded-full bg-blaze absolute -left-[31px] top-1.5 ring-4 ring-obsidian"></span>
+                <div class="text-xs font-bold text-blaze uppercase">2018 — Athletic Expansion</div>
+                <h4 class="font-bold text-white text-base">45-Yard Indoor Turf & Conditioning Lab</h4>
+                <p class="text-sm text-gray-400 mt-1">Expanded to 15,000 sq. ft. adding sprint lanes, metabolic ergometers, and group HIIT programming.</p>
+              </div>
+              <div class="relative">
+                <span class="w-3.5 h-3.5 rounded-full bg-volt absolute -left-[31px] top-1.5 ring-4 ring-obsidian"></span>
+                <div class="text-xs font-bold text-volt uppercase">2022 — Clinical Recovery Integration</div>
+                <h4 class="font-bold text-white text-base">Contrast Cryo & Infrared Sauna Lounge</h4>
+                <p class="text-sm text-gray-400 mt-1">Installed Nordic cold plunges, full-spectrum saunas, and InBody 770 diagnostic scanners.</p>
+              </div>
+              <div class="relative">
+                <span class="w-3.5 h-3.5 rounded-full bg-blaze absolute -left-[31px] top-1.5 ring-4 ring-obsidian"></span>
+                <div class="text-xs font-bold text-blaze uppercase">2026 — Flagship Campus</div>
+                <h4 class="font-bold text-white text-base">25,000 Sq. Ft. 24/7 Biometric Facility</h4>
+                <p class="text-sm text-gray-400 mt-1">Over 40 certified coaches, 85+ weekly classes, and recognized as the region's premier athletic club.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why People Should Join (6 Pillars) -->
+      <div class="bg-surface/60 border-y border-gray-800 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-volt font-bold uppercase tracking-widest text-sm">The Apex Advantage</span>
+            <h2 class="text-4xl font-display font-bold uppercase text-white mt-2">WHY ATHLETES & BEGINNERS CHOOSE APEX</h2>
+            <p class="text-gray-400 mt-2">Six foundational pillars that separate us from ordinary fitness franchises.</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-obsidian border border-gray-800 p-6 rounded-2xl">
+              <div class="text-volt font-display text-3xl font-bold mb-2">01.</div>
+              <h3 class="text-xl font-display font-bold uppercase text-white mb-2">Degree-Qualified Coaching Staff</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">100% of our trainers hold nationally accredited certifications (CSCS, NASM, USAW) and complete quarterly continuing education in biomechanics and injury prevention.</p>
+            </div>
+            <div class="bg-obsidian border border-gray-800 p-6 rounded-2xl">
+              <div class="text-blaze font-display text-3xl font-bold mb-2">02.</div>
+              <h3 class="text-xl font-display font-bold uppercase text-white mb-2">Capped Membership Capacity</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">We strictly cap active memberships so peak hours (5:00 PM – 7:30 PM) never feel overcrowded. You spend your hour training—not waiting in line for a squat rack.</p>
+            </div>
+            <div class="bg-obsidian border border-gray-800 p-6 rounded-2xl">
+              <div class="text-volt font-display text-3xl font-bold mb-2">03.</div>
+              <h3 class="text-xl font-display font-bold uppercase text-white mb-2">Quarterly Progress Assessments</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">Every member receives complimentary quarterly InBody segmental muscle-fat analysis and movement screenings to keep training goals measurable.</p>
+            </div>
+            <div class="bg-obsidian border border-gray-800 p-6 rounded-2xl">
+              <div class="text-blaze font-display text-3xl font-bold mb-2">04.</div>
+              <h3 class="text-xl font-display font-bold uppercase text-white mb-2">Hospital-Grade Hygiene & Air</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">HEPA-13 medical air filtration cycles fresh oxygen every 12 minutes, paired with antimicrobial equipment sanitation every 2 hours.</p>
+            </div>
+            <div class="bg-obsidian border border-gray-800 p-6 rounded-2xl">
+              <div class="text-volt font-display text-3xl font-bold mb-2">05.</div>
+              <h3 class="text-xl font-display font-bold uppercase text-white mb-2">Transparent, Flexible Plans</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">No hidden annual maintenance fees, no predatory cancellation hoops, and easy freeze options if you travel or recover from an injury.</p>
+            </div>
+            <div class="bg-obsidian border border-gray-800 p-6 rounded-2xl">
+              <div class="text-blaze font-display text-3xl font-bold mb-2">06.</div>
+              <h3 class="text-xl font-display font-bold uppercase text-white mb-2">Supportive, Ego-Free Culture</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">Whether you are benching 45 lbs or 405 lbs, members rerack their weights, spot each other, and celebrate every milestone together.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Opening Hours & Facility Access Schedule -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="text-blaze font-bold uppercase tracking-widest text-sm">Always On Your Schedule</span>
+            <h2 class="text-4xl font-display font-bold uppercase text-white">OPENING HOURS & ACCESS</h2>
+            <p class="text-gray-400 leading-relaxed">
+              Active members enjoy <strong class="text-volt">24/7/365 biometric keycard & mobile app access</strong> to the main lifting floor, cardio deck, and locker rooms.
+            </p>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Front desk reception, guest day-pass registration, personal training, recovery spa, and the Apex Fuel Bar operate during staffed hours listed in the schedule.
+            </p>
+            <div class="pt-3">
+              <button onclick="navigateTo('join')" class="px-6 py-3.5 rounded-xl bg-volt hover:bg-voltHover text-obsidian font-display font-bold uppercase tracking-wider text-sm transition">
+                Get 24/7 Member Access <i class="fa-solid fa-key ml-2"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="bg-surface border border-gray-800 rounded-2xl overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surfaceLight border-b border-gray-700 text-xs uppercase tracking-wider text-gray-300">
+                    <th class="py-4 px-6">Day / Department</th>
+                    <th class="py-4 px-6">Staffed & Guest Hours</th>
+                    <th class="py-4 px-6">Member Keycard Access</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-800 text-sm">
+                  <tr class="hover:bg-surfaceLight/50">
+                    <td class="py-4 px-6 font-semibold text-white">Monday – Friday</td>
+                    <td class="py-4 px-6 text-gray-300">5:00 AM – 11:00 PM</td>
+                    <td class="py-4 px-6 text-volt font-semibold">Open 24 Hours</td>
+                  </tr>
+                  <tr class="hover:bg-surfaceLight/50">
+                    <td class="py-4 px-6 font-semibold text-white">Saturday</td>
+                    <td class="py-4 px-6 text-gray-300">6:00 AM – 9:00 PM</td>
+                    <td class="py-4 px-6 text-volt font-semibold">Open 24 Hours</td>
+                  </tr>
+                  <tr class="hover:bg-surfaceLight/50">
+                    <td class="py-4 px-6 font-semibold text-white">Sunday</td>
+                    <td class="py-4 px-6 text-gray-300">7:00 AM – 8:00 PM</td>
+                    <td class="py-4 px-6 text-volt font-semibold">Open 24 Hours</td>
+                  </tr>
+                  <tr class="hover:bg-surfaceLight/50">
+                    <td class="py-4 px-6 font-semibold text-white">Recovery & Cryo Lounge</td>
+                    <td class="py-4 px-6 text-gray-300">6:00 AM – 10:00 PM Daily</td>
+                    <td class="py-4 px-6 text-blaze font-semibold">Staffed Hours Only</td>
+                  </tr>
+                  <tr class="hover:bg-surfaceLight/50">
+                    <td class="py-4 px-6 font-semibold text-white">Public Holidays</td>
+                    <td class="py-4 px-6 text-gray-300">8:00 AM – 4:00 PM</td>
+                    <td class="py-4 px-6 text-volt font-semibold">Open 24 Hours</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: SERVICES (services.html)                                      -->
+    <!-- ===================================================================== -->
+    <section id="page-services" class="page-section">
+      <div class="bg-surface border-b border-gray-800 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-volt font-bold uppercase tracking-widest text-sm">Comprehensive Disciplines</span>
+          <h1 class="text-4xl sm:text-6xl font-display font-bold uppercase text-white mt-2">TRAINING SERVICES & PROGRAMS</h1>
+          <p class="text-gray-400 max-w-3xl mt-4 text-lg">
+            Whether your objective is maximal strength, hypertrophy, fat loss, marathon endurance, or joint longevity, explore our six specialized training pillars and live weekly class timetable.
+          </p>
+        </div>
+      </div>
+
+      <!-- 6 Core Services Detailed Breakdown -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Service 1: Weight Training -->
+          <div class="bg-surface border border-gray-800 rounded-2xl p-8 flex flex-col justify-between hover:border-volt/50 transition">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-volt/15 text-volt text-xs font-bold uppercase tracking-wider">Strength & Hypertrophy</span>
+                <i class="fa-solid fa-dumbbell text-2xl text-volt"></i>
+              </div>
+              <h3 class="text-3xl font-display font-bold uppercase text-white mb-3">1. Weight Training & Powerlifting</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Build dense lean muscle mass, bone density, and raw functional power in our dedicated iron hall. Designed for both progressive bodybuilding hypertrophy and competitive squat, bench, and deadlift cycles.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-400 mb-6">
+                <li><i class="fa-solid fa-check text-volt mr-2"></i>18 Competition Power Racks & 12 Olympic Lifting Platforms</li>
+                <li><i class="fa-solid fa-check text-volt mr-2"></i>Plate-loaded Hammer Strength, Prime, and Atlantis biomechanics machines</li>
+                <li><i class="fa-solid fa-check text-volt mr-2"></i>Full dumbbell run from 5 lbs to 150 lbs + fixed EZ & straight barbells</li>
+              </ul>
+            </div>
+            <button onclick="navigateTo('join')" class="w-full py-3 rounded-xl bg-surfaceLight hover:bg-volt hover:text-obsidian text-white font-display font-bold uppercase tracking-wider text-sm transition">
+              Access Strength Floor
+            </button>
+          </div>
+
+          <!-- Service 2: Cardio Conditioning -->
+          <div class="bg-surface border border-gray-800 rounded-2xl p-8 flex flex-col justify-between hover:border-blaze/50 transition">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-blaze/15 text-blaze text-xs font-bold uppercase tracking-wider">Aerobic & Anaerobic Engine</span>
+                <i class="fa-solid fa-heart-pulse text-2xl text-blaze"></i>
+              </div>
+              <h3 class="text-3xl font-display font-bold uppercase text-white mb-3">2. Cardio & Metabolic Conditioning</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Elevate your VO2 max, lactate threshold, and cardiovascular endurance using low-impact ergometers and high-output sprint modalities calibrated for precision heart-rate zone training.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-400 mb-6">
+                <li><i class="fa-solid fa-check text-blaze mr-2"></i>Woodway Curve self-powered treadmills & StairMaster Gauntlets</li>
+                <li><i class="fa-solid fa-check text-blaze mr-2"></i>Concept2 RowErgs, SkiErgs, and Rogue Echo AirBikes</li>
+                <li><i class="fa-solid fa-check text-blaze mr-2"></i>45-Yard sprint turf with weighted prowler sleds & battle ropes</li>
+              </ul>
+            </div>
+            <button onclick="navigateTo('join')" class="w-full py-3 rounded-xl bg-surfaceLight hover:bg-blaze hover:text-white text-white font-display font-bold uppercase tracking-wider text-sm transition">
+              Start Conditioning
+            </button>
+          </div>
+
+          <!-- Service 3: Personal Training -->
+          <div class="bg-surface border border-gray-800 rounded-2xl p-8 flex flex-col justify-between hover:border-volt/50 transition">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-volt/15 text-volt text-xs font-bold uppercase tracking-wider">1-on-1 Bespoke Coaching</span>
+                <i class="fa-solid fa-user-shield text-2xl text-volt"></i>
+              </div>
+              <h3 class="text-3xl font-display font-bold uppercase text-white mb-3">3. 1-on-1 Personal Training</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Fast-track your transformation with periodized 1-on-1 programming tailored to your orthopedic history, lifestyle schedule, and body recomposition targets.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-400 mb-6">
+                <li><i class="fa-solid fa-check text-volt mr-2"></i>Comprehensive Functional Movement Screen (FMS) & posture audit</li>
+                <li><i class="fa-solid fa-check text-volt mr-2"></i>Custom 12-week mesocycle workout tracking via the Apex Member App</li>
+                <li><i class="fa-solid fa-check text-volt mr-2"></i>Bi-weekly InBody body composition re-evaluations & macro adjustments</li>
+              </ul>
+            </div>
+            <button onclick="navigateTo('trainers')" class="w-full py-3 rounded-xl bg-surfaceLight hover:bg-volt hover:text-obsidian text-white font-display font-bold uppercase tracking-wider text-sm transition">
+              Meet Our Personal Trainers
+            </button>
+          </div>
+
+          <!-- Service 4: Yoga & Mobility -->
+          <div class="bg-surface border border-gray-800 rounded-2xl p-8 flex flex-col justify-between hover:border-blaze/50 transition">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-blaze/15 text-blaze text-xs font-bold uppercase tracking-wider">Flexibility & Joint Health</span>
+                <i class="fa-solid fa-spa text-2xl text-blaze"></i>
+              </div>
+              <h3 class="text-3xl font-display font-bold uppercase text-white mb-3">4. Athletic Yoga & Mobility Flow</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Counteract heavy lifting stiffness and desk posture. Our yoga and Functional Range Conditioning (FRC) classes unlock thoracic rotation, hip capsule mobility, and nervous system recovery.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-400 mb-6">
+                <li><i class="fa-solid fa-check text-blaze mr-2"></i>Power Vinyasa Flow, Yin Deep Stretch, and Breathwork sessions</li>
+                <li><i class="fa-solid fa-check text-blaze mr-2"></i>Dedicated acoustically insulated bamboo studio with infrared heating</li>
+                <li><i class="fa-solid fa-check text-blaze mr-2"></i>Complimentary Manduka mats, cork blocks, and bolsters provided</li>
+              </ul>
+            </div>
+            <button onclick="scrollToSchedule('Mind & Body')" class="w-full py-3 rounded-xl bg-surfaceLight hover:bg-blaze hover:text-white text-white font-display font-bold uppercase tracking-wider text-sm transition">
+              View Yoga Timetable
+            </button>
+          </div>
+
+          <!-- Service 5: Group Classes -->
+          <div class="bg-surface border border-gray-800 rounded-2xl p-8 flex flex-col justify-between hover:border-volt/50 transition">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-volt/15 text-volt text-xs font-bold uppercase tracking-wider">High-Energy Team Formats</span>
+                <i class="fa-solid fa-users-rays text-2xl text-volt"></i>
+              </div>
+              <h3 class="text-3xl font-display font-bold uppercase text-white mb-3">5. High-Octane Group Classes</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Experience electric group camaraderie across 85+ weekly instructor-led sessions capped at 18 participants so you still receive individual form corrections.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-400 mb-6">
+                <li><i class="fa-solid fa-check text-volt mr-2"></i><strong>APEX HYROX Engine:</strong> Turf sleds, wall balls, rowing & running intervals</li>
+                <li><i class="fa-solid fa-check text-volt mr-2"></i><strong>MetCon 45 HIIT:</strong> Kettlebell complexes, plyometrics & core finishers</li>
+                <li><i class="fa-solid fa-check text-volt mr-2"></i><strong>Heavy Bag Boxing & Rhythm Cycle:</strong> Technical strike drills & climb rides</li>
+              </ul>
+            </div>
+            <button onclick="scrollToSchedule('All')" class="w-full py-3 rounded-xl bg-surfaceLight hover:bg-volt hover:text-obsidian text-white font-display font-bold uppercase tracking-wider text-sm transition">
+              Explore Weekly Class Schedule
+            </button>
+          </div>
+
+          <!-- Service 6: Sports Nutrition & Contrast Recovery -->
+          <div class="bg-surface border border-gray-800 rounded-2xl p-8 flex flex-col justify-between hover:border-blaze/50 transition">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-blaze/15 text-blaze text-xs font-bold uppercase tracking-wider">Recovery & Fueling</span>
+                <i class="fa-solid fa-snowflake text-2xl text-blaze"></i>
+              </div>
+              <h3 class="text-3xl font-display font-bold uppercase text-white mb-3">6. Contrast Recovery & Nutrition Coaching</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                You don't grow in the gym—you grow when you recover. Optimize hormone balance, reduce systemic inflammation, and dial in sustainable macronutrient nutrition.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-400 mb-6">
+                <li><i class="fa-solid fa-check text-blaze mr-2"></i>39°F Cold Plunge therapy paired with 185°F Finnish Cedar Saunas</li>
+                <li><i class="fa-solid fa-check text-blaze mr-2"></i>Normatec 3 pneumatic leg compression boots & Hypervolt stations</li>
+                <li><i class="fa-solid fa-check text-blaze mr-2"></i>1-on-1 Registered Sports Dietitian meal planning & supplement audits</li>
+              </ul>
+            </div>
+            <button onclick="navigateTo('membership')" class="w-full py-3 rounded-xl bg-surfaceLight hover:bg-blaze hover:text-white text-white font-display font-bold uppercase tracking-wider text-sm transition">
+              See Plans With Spa Access
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Weekly Class Schedule Filter -->
+      <div id="weekly-schedule-anchor" class="bg-surface/60 border-t border-gray-800 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+              <span class="text-volt font-bold uppercase tracking-widest text-sm">Live Timetable</span>
+              <h2 class="text-4xl font-display font-bold uppercase text-white mt-1">WEEKLY GROUP CLASS SCHEDULE</h2>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap gap-2" id="schedule-filters">
+              <button onclick="filterSchedule('All')" class="sched-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-volt text-obsidian transition">All Classes</button>
+              <button onclick="filterSchedule('Strength')" class="sched-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-surface border border-gray-700 text-gray-300 hover:text-white transition">Strength</button>
+              <button onclick="filterSchedule('HIIT')" class="sched-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-surface border border-gray-700 text-gray-300 hover:text-white transition">HIIT & HYROX</button>
+              <button onclick="filterSchedule('Cardio')" class="sched-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-surface border border-gray-700 text-gray-300 hover:text-white transition">Cardio & Boxing</button>
+              <button onclick="filterSchedule('Mind & Body')" class="sched-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-surface border border-gray-700 text-gray-300 hover:text-white transition">Mind & Body</button>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-gray-800 rounded-2xl overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[720px]">
+              <thead>
+                <tr class="bg-surfaceLight border-b border-gray-700 text-xs uppercase tracking-wider text-gray-300">
+                  <th class="py-4 px-5">Time Slot</th>
+                  <th class="py-4 px-5">Class Name</th>
+                  <th class="py-4 px-5">Category</th>
+                  <th class="py-4 px-5">Days</th>
+                  <th class="py-4 px-5">Lead Coach</th>
+                  <th class="py-4 px-5">Action</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-table-body" class="divide-y divide-gray-800 text-sm">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: TRAINERS (trainers.html)                                      -->
+    <!-- ===================================================================== -->
+    <section id="page-trainers" class="page-section">
+      <div class="bg-surface border-b border-gray-800 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <span class="text-blaze font-bold uppercase tracking-widest text-sm">World-Class Mentorship</span>
+            <h1 class="text-4xl sm:text-6xl font-display font-bold uppercase text-white mt-2">MEET OUR ELITE TRAINERS</h1>
+            <p class="text-gray-400 max-w-2xl mt-4 text-lg">
+              Every Apex coach is vetted through a rigorous practical assessment and holds accredited exercise science credentials. Filter by discipline below to find your ideal coach.
+            </p>
+          </div>
+
+          <!-- Specialization Filter -->
+          <div class="flex flex-wrap gap-2" id="trainer-filters">
+            <button onclick="filterTrainers('All')" class="trainer-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-volt text-obsidian transition">All Coaches (6)</button>
+            <button onclick="filterTrainers('Strength')" class="trainer-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian border border-gray-700 text-gray-300 hover:text-white transition">Strength & Power</button>
+            <button onclick="filterTrainers('Conditioning')" class="trainer-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian border border-gray-700 text-gray-300 hover:text-white transition">HIIT & Combat</button>
+            <button onclick="filterTrainers('Mobility')" class="trainer-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian border border-gray-700 text-gray-300 hover:text-white transition">Yoga & Rehab</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trainers Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div id="trainers-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Dynamically populated with 6 detailed trainer profiles -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 5: MEMBERSHIP (membership.html)                                  -->
+    <!-- ===================================================================== -->
+    <section id="page-membership" class="page-section">
+      <div class="bg-surface border-b border-gray-800 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-4xl">
+          <span class="text-volt font-bold uppercase tracking-widest text-sm">Transparent Pricing • Zero Hidden Fees</span>
+          <h1 class="text-4xl sm:text-6xl font-display font-bold uppercase text-white mt-2">MEMBERSHIP PLANS</h1>
+          <p class="text-gray-400 mt-4 text-lg">
+            Choose from flexible Monthly, Quarterly, Yearly, or VIP All-Access memberships. Every plan includes 24/7 biometric floor access, locker rooms, and a complimentary onboarding assessment.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Membership Tiers Cards (Monthly, Quarterly, Yearly, VIP) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+          <!-- Plan 1: Monthly -->
+          <div class="bg-surface border border-gray-800 rounded-2xl p-7 flex flex-col justify-between hover:border-gray-600 transition">
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-gray-400">Starter Flexibility</span>
+                <span class="px-2.5 py-0.5 rounded bg-gray-800 text-gray-300 text-xs font-semibold">No Lock-In</span>
+              </div>
+              <h3 class="text-3xl font-display font-bold uppercase text-white">Monthly Plan</h3>
+              <div class="my-5 flex items-baseline">
+                <span class="text-5xl font-display font-bold text-white">$89</span>
+                <span class="text-gray-400 ml-2 text-sm">/ month</span>
+              </div>
+              <p class="text-xs text-gray-400 mb-6 pb-6 border-b border-gray-800">
+                Ideal for travelers, seasonal athletes, or anyone wanting month-to-month flexibility with full gym floor access.
+              </p>
+              <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>24/7 Biometric Strength & Cardio Access</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>1 Initial InBody 770 Composition Scan</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>4 Group Fitness Classes per Month</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>Executive Lockers & Rain Showers</span></li>
+                <li class="flex items-start text-gray-500"><i class="fa-solid fa-xmark mt-1 mr-2.5"></i><span>Contrast Cryo & Infrared Sauna Lounge</span></li>
+                <li class="flex items-start text-gray-500"><i class="fa-solid fa-xmark mt-1 mr-2.5"></i><span>Unlimited Towel & Guest Passes</span></li>
+              </ul>
+            </div>
+            <button onclick="selectPlanAndRegister('Monthly Plan ($89/mo)')" class="w-full py-3.5 rounded-xl bg-surfaceLight hover:bg-white hover:text-obsidian text-white font-display font-bold uppercase tracking-wider text-sm transition">
+              Select Monthly Plan
+            </button>
+          </div>
+
+          <!-- Plan 2: Quarterly -->
+          <div class="bg-surface border border-blaze/70 rounded-2xl p-7 flex flex-col justify-between relative hover:border-blaze transition">
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-blaze">90-Day Transformation</span>
+                <span class="px-2.5 py-0.5 rounded bg-blaze/20 text-blaze text-xs font-bold">Save 12%</span>
+              </div>
+              <h3 class="text-3xl font-display font-bold uppercase text-white">Quarterly Plan</h3>
+              <div class="my-5 flex items-baseline">
+                <span class="text-5xl font-display font-bold text-white">$235</span>
+                <span class="text-gray-400 ml-2 text-sm">/ 3 months ($78/mo)</span>
+              </div>
+              <p class="text-xs text-gray-400 mb-6 pb-6 border-b border-gray-800">
+                Built around a complete 12-week training mesocycle with unlimited group classes and recovery spa privileges.
+              </p>
+              <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                <li class="flex items-start"><i class="fa-solid fa-check text-blaze mt-1 mr-2.5"></i><span>24/7 Biometric Strength & Cardio Access</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-blaze mt-1 mr-2.5"></i><span>Monthly InBody 770 Progress Scans</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-blaze mt-1 mr-2.5"></i><span><strong>Unlimited</strong> Group & Yoga Classes</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-blaze mt-1 mr-2.5"></i><span>Full Cold Plunge & Infrared Sauna Access</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-blaze mt-1 mr-2.5"></i><span>2 Free Weekend Guest Passes / Quarter</span></li>
+                <li class="flex items-start text-gray-500"><i class="fa-solid fa-xmark mt-1 mr-2.5"></i><span>Monthly 1-on-1 Personal Training Session</span></li>
+              </ul>
+            </div>
+            <button onclick="selectPlanAndRegister('Quarterly Plan ($235/qtr)')" class="w-full py-3.5 rounded-xl bg-blaze hover:bg-blazeHover text-white font-display font-bold uppercase tracking-wider text-sm transition">
+              Select Quarterly Plan
+            </button>
+          </div>
+
+          <!-- Plan 3: Yearly (MOST POPULAR) -->
+          <div class="bg-surface border-2 border-volt rounded-2xl p-7 flex flex-col justify-between relative volt-glow">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-volt text-obsidian font-display font-bold uppercase text-xs tracking-widest px-4 py-1 rounded-full shadow-lg">
+              Most Popular • Best Value
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-3 mt-1">
+                <span class="text-xs font-bold uppercase tracking-widest text-volt">Annual Commitment</span>
+                <span class="px-2.5 py-0.5 rounded bg-volt/20 text-volt text-xs font-bold">Save 25%</span>
+              </div>
+              <h3 class="text-3xl font-display font-bold uppercase text-white">Yearly Plan</h3>
+              <div class="my-5 flex items-baseline">
+                <span class="text-5xl font-display font-bold text-volt">$799</span>
+                <span class="text-gray-400 ml-2 text-sm">/ year ($66.50/mo)</span>
+              </div>
+              <p class="text-xs text-gray-400 mb-6 pb-6 border-b border-gray-800">
+                Our flagship annual membership delivering full facility mastery, recovery lounge access, towel service, and 1-on-1 coaching check-ins.
+              </p>
+              <ul class="space-y-3 text-sm text-gray-200 mb-8">
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>24/7 Biometric Strength & Cardio Access</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span><strong>Unlimited</strong> Group, HIIT, Boxing & Yoga</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>Unlimited Cold Plunge, Sauna & Normatec</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>Complimentary Fresh Towel Service</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>2 Free 1-on-1 PT Strategy Sessions</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>1 Guest Pass Every Month + 10% Fuel Bar Off</span></li>
+              </ul>
+            </div>
+            <button onclick="selectPlanAndRegister('Yearly Plan ($799/yr)')" class="w-full py-3.5 rounded-xl bg-volt hover:bg-voltHover text-obsidian font-display font-bold uppercase tracking-wider text-sm transition shadow-lg">
+              Select Yearly Plan
+            </button>
+          </div>
+
+          <!-- Plan 4: VIP All-Access -->
+          <div class="bg-surface border border-gray-800 rounded-2xl p-7 flex flex-col justify-between hover:border-volt/60 transition">
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-purple-400">Executive Coaching</span>
+                <span class="px-2.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-xs font-bold">All-Inclusive</span>
+              </div>
+              <h3 class="text-3xl font-display font-bold uppercase text-white">VIP Coaching</h3>
+              <div class="my-5 flex items-baseline">
+                <span class="text-5xl font-display font-bold text-white">$249</span>
+                <span class="text-gray-400 ml-2 text-sm">/ month</span>
+              </div>
+              <p class="text-xs text-gray-400 mb-6 pb-6 border-b border-gray-800">
+                Complete concierge athletics: unlimited facility & spa access plus 4 private 1-on-1 personal training sessions every month.
+              </p>
+              <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>Everything in the Yearly Plan Included</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span><strong>4 Private 1-on-1 PT Sessions / Month</strong></span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>Custom Sports Nutrition & Macro Plan</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>Dedicated Permanent Overnight Locker</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>Laundry Service for Gym Apparel</span></li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-volt mt-1 mr-2.5"></i><span>Priority Class & Cryo Reservations</span></li>
+              </ul>
+            </div>
+            <button onclick="selectPlanAndRegister('VIP Coaching Plan ($249/mo)')" class="w-full py-3.5 rounded-xl bg-surfaceLight hover:bg-volt hover:text-obsidian text-white font-display font-bold uppercase tracking-wider text-sm transition">
+              Select VIP Coaching
+            </button>
+          </div>
+        </div>
+
+        <!-- Detailed Feature Comparison Matrix Table -->
+        <div class="mt-20">
+          <h2 class="text-3xl font-display font-bold uppercase text-white mb-6 text-center">SIDE-BY-SIDE PLAN COMPARISON</h2>
+          <div class="bg-surface border border-gray-800 rounded-2xl overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[700px]">
+              <thead>
+                <tr class="bg-surfaceLight border-b border-gray-700 text-xs uppercase tracking-wider text-gray-300">
+                  <th class="py-4 px-6">Facility / Benefit</th>
+                  <th class="py-4 px-5 text-center">Monthly ($89)</th>
+                  <th class="py-4 px-5 text-center text-blaze">Quarterly ($235)</th>
+                  <th class="py-4 px-5 text-center text-volt">Yearly ($799)</th>
+                  <th class="py-4 px-5 text-center">VIP ($249/mo)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-800 text-sm">
+                <tr>
+                  <td class="py-3.5 px-6 text-gray-200 font-medium">24/7 Biometric Floor & Turf Access</td>
+                  <td class="py-3.5 px-5 text-center text-volt"><i class="fa-solid fa-check"></i></td>
+                  <td class="py-3.5 px-5 text-center text-volt"><i class="fa-solid fa-check"></i></td>
+                  <td class="py-3.5 px-5 text-center text-volt"><i class="fa-solid fa-check"></i></td>
+                  <td class="py-3.5 px-5 text-center text-volt"><i class="fa-solid fa-check"></i></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-6 text-gray-200 font-medium">Group Classes (HIIT, Boxing, Yoga, Spin)</td>
+                  <td class="py-3.5 px-5 text-center text-gray-400">4 / month</td>
+                  <td class="py-3.5 px-5 text-center text-white font-semibold">Unlimited</td>
+                  <td class="py-3.5 px-5 text-center text-volt font-semibold">Unlimited</td>
+                  <td class="py-3.5 px-5 text-center text-volt font-semibold">Unlimited</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-6 text-gray-200 font-medium">Cold Plunge, Infrared Sauna & Normatec</td>
+                  <td class="py-3.5 px-5 text-center text-gray-500">$25 / visit</td>
+                  <td class="py-3.5 px-5 text-center text-volt"><i class="fa-solid fa-check"></i></td>
+                  <td class="py-3.5 px-5 text-center text-volt"><i class="fa-solid fa-check"></i></td>
+                  <td class="py-3.5 px-5 text-center text-volt"><i class="fa-solid fa-check"></i></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-6 text-gray-200 font-medium">InBody 770 Body Composition Scans</td>
+                  <td class="py-3.5 px-5 text-center text-gray-400">1 Initial Scan</td>
+                  <td class="py-3.5 px-5 text-center text-white">Monthly</td>
+                  <td class="py-3.5 px-5 text-center text-volt">Unlimited</td>
+                  <td class="py-3.5 px-5 text-center text-volt">Unlimited</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-6 text-gray-200 font-medium">1-on-1 Personal Training Sessions</td>
+                  <td class="py-3.5 px-5 text-center text-gray-500">—</td>
+                  <td class="py-3.5 px-5 text-center text-gray-500">—</td>
+                  <td class="py-3.5 px-5 text-center text-white">2 Included</td>
+                  <td class="py-3.5 px-5 text-center text-volt font-bold">4 / Month</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-6 text-gray-200 font-medium">Complimentary Towel & Guest Privileges</td>
+                  <td class="py-3.5 px-5 text-center text-gray-500">—</td>
+                  <td class="py-3.5 px-5 text-center text-gray-300">2 Guests / Qtr</td>
+                  <td class="py-3.5 px-5 text-center text-volt">Towels + 12 Guests</td>
+                  <td class="py-3.5 px-5 text-center text-volt">VIP Laundry + Guests</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Interactive Fitness & Calorie / Macro Estimator Widget -->
+        <div class="mt-16 bg-surface border border-gray-800 rounded-2xl p-8">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5">
+              <span class="text-blaze font-bold uppercase tracking-widest text-xs">Free Performance Tool</span>
+              <h3 class="text-3xl font-display font-bold uppercase text-white mt-1">DAILY CALORIE & PROTEIN CALCULATOR</h3>
+              <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+                Estimate your daily maintenance calories and optimal protein intake based on your training goal before starting your Apex program.
+              </p>
+            </div>
+            <div class="lg:col-span-7 grid sm:grid-cols-4 gap-4 items-end">
+              <div>
+                <label class="block text-xs font-semibold uppercase text-gray-400 mb-1.5">Weight (lbs)</label>
+                <input type="number" id="calc-weight" value="175" min="80" max="450" class="apex-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase text-gray-400 mb-1.5">Goal</label>
+                <select id="calc-goal" class="apex-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                  <option value="cut">Fat Loss (-400 kcal)</option>
+                  <option value="maintain" selected>Athletic Recomp</option>
+                  <option value="bulk">Muscle Gain (+350 kcal)</option>
+                </select>
+              </div>
+              <div>
+                <button onclick="calculateMacros()" class="w-full py-2.5 px-4 rounded-xl bg-volt hover:bg-voltHover text-obsidian font-display font-bold uppercase tracking-wider text-sm transition">
+                  Calculate
+                </button>
+              </div>
+              <div id="calc-result" class="bg-obsidian border border-gray-700 p-3 rounded-xl text-center">
+                <div class="text-xs text-gray-400">Target / Day</div>
+                <div class="font-display font-bold text-volt text-lg">2,450 kcal • 175g P</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 6: JOIN / REGISTER (join.html)                                   -->
+    <!-- ===================================================================== -->
+    <section id="page-join" class="page-section">
+      <div class="bg-surface border-b border-gray-800 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-volt font-bold uppercase tracking-widest text-sm">60-Second Digital Enrollment</span>
+          <h1 class="text-4xl sm:text-6xl font-display font-bold uppercase text-white mt-2">JOIN / REGISTER MEMBERSHIP</h1>
+          <p class="text-gray-400 max-w-2xl mt-3 text-lg">
+            Complete your athlete profile below to lock in your membership rate, schedule your preferred start date, and claim your complimentary InBody 770 assessment.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Registration Form -->
+          <div class="lg:col-span-7 bg-surface border border-gray-800 rounded-2xl p-8">
+            <h2 class="text-2xl font-display font-bold uppercase text-white mb-6 flex items-center">
+              <i class="fa-solid fa-id-card text-volt mr-3"></i>
+              <span>Member Registration Form</span>
+            </h2>
+
+            <form id="join-form" onsubmit="handleJoinSubmit(event)" class="space-y-5" novalidate>
+              <!-- Full Name & Age -->
+              <div class="grid sm:grid-cols-3 gap-5">
+                <div class="sm:col-span-2">
+                  <label for="reg-name" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                    Full Name <span class="text-blaze">*</span>
+                  </label>
+                  <input type="text" id="reg-name" required placeholder="e.g., Jordan Vance" class="apex-input w-full px-4 py-3 rounded-xl text-sm" />
+                </div>
+
+                <div>
+                  <label for="reg-age" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                    Age (16+) <span class="text-blaze">*</span>
+                  </label>
+                  <input type="number" id="reg-age" required min="16" max="99" placeholder="28" class="apex-input w-full px-4 py-3 rounded-xl text-sm" />
+                </div>
+              </div>
+
+              <!-- Phone & Email -->
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="reg-phone" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                    Phone Number <span class="text-blaze">*</span>
+                  </label>
+                  <input type="tel" id="reg-phone" required placeholder="+1 (555) 234-5678" class="apex-input w-full px-4 py-3 rounded-xl text-sm" />
+                </div>
+
+                <div>
+                  <label for="reg-email" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                    Email Address <span class="text-blaze">*</span>
+                  </label>
+                  <input type="email" id="reg-email" required placeholder="jordan@example.com" class="apex-input w-full px-4 py-3 rounded-xl text-sm" />
+                </div>
+              </div>
+
+              <!-- Selected Plan & Preferred Start Date -->
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="reg-plan" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                    Selected Membership Plan <span class="text-blaze">*</span>
+                  </label>
+                  <select id="reg-plan" onchange="updateJoinSummary()" required class="apex-input w-full px-4 py-3 rounded-xl text-sm">
+                    <option value="Monthly Plan ($89/mo)" data-price="$89.00" data-cycle="Billed Monthly">Monthly Plan ($89/mo)</option>
+                    <option value="Quarterly Plan ($235/qtr)" data-price="$235.00" data-cycle="Billed Every 3 Months">Quarterly Plan ($235/qtr — Save 12%)</option>
+                    <option value="Yearly Plan ($799/yr)" data-price="$799.00" data-cycle="Billed Annually" selected>Yearly Plan ($799/yr — Best Value)</option>
+                    <option value="VIP Coaching Plan ($249/mo)" data-price="$249.00" data-cycle="Billed Monthly + 4 PT Sessions">VIP Coaching Plan ($249/mo)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="reg-date" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                    Preferred Start Date <span class="text-blaze">*</span>
+                  </label>
+                  <input type="date" id="reg-date" required class="apex-input w-full px-4 py-3 rounded-xl text-sm" />
+                </div>
+              </div>
+
+              <!-- Primary Training Focus -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                  Primary Training Objectives (Optional)
+                </label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                  <label class="flex items-center space-x-2 bg-obsidian border border-gray-800 p-3 rounded-xl cursor-pointer hover:border-volt/50">
+                    <input type="checkbox" value="Strength & Hypertrophy" class="accent-[#CCFF00]" checked />
+                    <span>Strength & Muscle</span>
+                  </label>
+                  <label class="flex items-center space-x-2 bg-obsidian border border-gray-800 p-3 rounded-xl cursor-pointer hover:border-volt/50">
+                    <input type="checkbox" value="Fat Loss & Conditioning" class="accent-[#CCFF00]" />
+                    <span>Fat Loss & HIIT</span>
+                  </label>
+                  <label class="flex items-center space-x-2 bg-obsidian border border-gray-800 p-3 rounded-xl cursor-pointer hover:border-volt/50">
+                    <input type="checkbox" value="Athletic Performance" class="accent-[#CCFF00]" />
+                    <span>Sports Performance</span>
+                  </label>
+                  <label class="flex items-center space-x-2 bg-obsidian border border-gray-800 p-3 rounded-xl cursor-pointer hover:border-volt/50">
+                    <input type="checkbox" value="Mobility & Yoga" class="accent-[#CCFF00]" />
+                    <span>Mobility & Yoga</span>
+                  </label>
+                  <label class="flex items-center space-x-2 bg-obsidian border border-gray-800 p-3 rounded-xl cursor-pointer hover:border-volt/50">
+                    <input type="checkbox" value="1-on-1 Coaching" class="accent-[#CCFF00]" />
+                    <span>1-on-1 Coaching</span>
+                  </label>
+                  <label class="flex items-center space-x-2 bg-obsidian border border-gray-800 p-3 rounded-xl cursor-pointer hover:border-volt/50">
+                    <input type="checkbox" value="Recovery & Sauna" class="accent-[#CCFF00]" />
+                    <span>Cryo & Recovery</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Validation Message Box -->
+              <div id="join-error-box" class="hidden p-4 rounded-xl bg-red-950/80 border border-red-500/60 text-red-200 text-sm"></div>
+
+              <button type="submit" class="w-full py-4 rounded-xl bg-volt hover:bg-voltHover text-obsidian font-display font-bold uppercase tracking-wider text-lg transition volt-glow">
+                Complete Registration & Generate Pass <i class="fa-solid fa-check-circle ml-2"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Live Order & Welcome Package Summary -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-surface border border-gray-800 rounded-2xl p-7">
+              <span class="text-volt font-bold uppercase tracking-widest text-xs">Enrollment Summary</span>
+              <h3 class="text-2xl font-display font-bold uppercase text-white mt-1 mb-5">YOUR APEX PACKAGE</h3>
+
+              <div class="bg-obsidian border border-gray-800 rounded-xl p-5 mb-5">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <div id="summary-plan-name" class="font-display font-bold text-xl text-white">Yearly Plan ($799/yr)</div>
+                    <div id="summary-plan-cycle" class="text-xs text-gray-400 mt-0.5">Billed Annually • Cancel Anytime</div>
+                  </div>
+                  <div id="summary-plan-price" class="font-display font-bold text-2xl text-volt">$799.00</div>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-sm border-b border-gray-800 pb-5 mb-5">
+                <div class="flex justify-between text-gray-300">
+                  <span>Initiation & Biometric Keycard Fee</span>
+                  <span class="text-volt font-semibold">WAIVED ($0.00)</span>
+                </div>
+                <div class="flex justify-between text-gray-300">
+                  <span>InBody 770 Composition Scan ($65 value)</span>
+                  <span class="text-volt font-semibold">INCLUDED</span>
+                </div>
+                <div class="flex justify-between text-gray-300">
+                  <span>1-on-1 Coach Movement Screen ($75 value)</span>
+                  <span class="text-volt font-semibold">INCLUDED</span>
+                </div>
+              </div>
+
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-white uppercase text-sm">Total Due on Start Date</span>
+                <span id="summary-total-due" class="font-display font-bold text-3xl text-white">$799.00</span>
+              </div>
+            </div>
+
+            <div class="bg-surface/70 border border-gray-800 rounded-2xl p-6 flex items-start space-x-4">
+              <div class="w-12 h-12 rounded-xl bg-blaze/20 text-blaze flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-bold uppercase text-white text-lg">14-Day Performance Guarantee</h4>
+                <p class="text-xs text-gray-400 leading-relaxed mt-1">
+                  Train with us for your first 14 days. If Apex Iron & Athletics isn't the best training environment you have ever experienced, we will refund 100% of your membership fee—no questions asked.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 7: CONTACT (contact.html)                                        -->
+    <!-- ===================================================================== -->
+    <section id="page-contact" class="page-section">
+      <div class="bg-surface border-b border-gray-800 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-blaze font-bold uppercase tracking-widest text-sm">Get In Touch & Visit Campus</span>
+          <h1 class="text-4xl sm:text-6xl font-display font-bold uppercase text-white mt-2">CONTACT & LOCATION</h1>
+          <p class="text-gray-400 max-w-2xl mt-4 text-lg">
+            Have questions about personal training, corporate wellness memberships, or day passes? Reach out to our front desk team or drop by our Athletic District flagship.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <!-- Contact Info Cards Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+          <div class="bg-surface border border-gray-800 p-6 rounded-2xl">
+            <div class="w-11 h-11 rounded-xl bg-volt/15 text-volt flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <h3 class="font-display font-bold uppercase text-white text-xl mb-1">Campus Address</h3>
+            <p class="text-sm text-gray-300">740 Ironworks Boulevard</p>
+            <p class="text-sm text-gray-400">Athletic District, NY 10013</p>
+            <p class="text-xs text-volt mt-2">Free 2-Hour Member Parking Garage</p>
+          </div>
+
+          <div class="bg-surface border border-gray-800 p-6 rounded-2xl">
+            <div class="w-11 h-11 rounded-xl bg-blaze/15 text-blaze flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <h3 class="font-display font-bold uppercase text-white text-xl mb-1">Direct Phone</h3>
+            <p class="text-sm text-gray-300">Front Desk: +1 (212) 555-0194</p>
+            <p class="text-sm text-gray-400">PT Concierge: +1 (212) 555-0199</p>
+            <p class="text-xs text-blaze mt-2">SMS Support Available 6 AM – 10 PM</p>
+          </div>
+
+          <div class="bg-surface border border-gray-800 p-6 rounded-2xl">
+            <div class="w-11 h-11 rounded-xl bg-volt/15 text-volt flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <h3 class="font-display font-bold uppercase text-white text-xl mb-1">Email Departments</h3>
+            <p class="text-sm text-gray-300">members@apexironclub.com</p>
+            <p class="text-sm text-gray-400">coaching@apexironclub.com</p>
+            <p class="text-xs text-volt mt-2">Average Response Under 2 Hours</p>
+          </div>
+
+          <div class="bg-surface border border-gray-800 p-6 rounded-2xl">
+            <div class="w-11 h-11 rounded-xl bg-blaze/15 text-blaze flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <h3 class="font-display font-bold uppercase text-white text-xl mb-1">Opening Hours</h3>
+            <p class="text-sm text-volt font-semibold">Members: 24/7 Keycard Access</p>
+            <p class="text-xs text-gray-300 mt-1">Mon–Fri Staffed: 5:00 AM – 11:00 PM</p>
+            <p class="text-xs text-gray-400">Sat–Sun Staffed: 6:00 AM – 9:00 PM</p>
+          </div>
+        </div>
+
+        <!-- Map Visualization + Direct Contact Form -->
+        <div class="grid lg:grid-cols-12 gap-10">
+          <!-- Custom Styled Interactive Campus Map Vector -->
+          <div class="lg:col-span-6 flex flex-col justify-between bg-surface border border-gray-800 rounded-2xl overflow-hidden">
+            <div class="p-6 border-b border-gray-800 flex items-center justify-between">
+              <div>
+                <h3 class="font-display font-bold uppercase text-white text-2xl">FACILITY LOCATION MAP</h3>
+                <p class="text-xs text-gray-400">Corner of Ironworks Blvd & 8th Ave (2 blocks from Canal St Station)</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-volt/15 text-volt text-xs font-bold">40.7209° N, 74.0007° W</span>
+            </div>
+
+            <!-- Interactive SVG Dark-Mode Vector Neighborhood Map -->
+            <div class="relative w-full h-80 bg-[#0D1117] overflow-hidden select-none">
+              <svg viewBox="0 0 600 320" class="w-full h-full">
+                <!-- City Blocks -->
+                <rect x="0" y="0" width="600" height="320" fill="#0D1117" />
+                <rect x="30" y="25" width="160" height="100" rx="8" fill="#151B24" />
+                <rect x="230" y="25" width="170" height="100" rx="8" fill="#151B24" />
+                <rect x="440" y="25" width="130" height="100" rx="8" fill="#151B24" />
+                <rect x="30" y="165" width="160" height="125" rx="8" fill="#151B24" />
+                <!-- Apex Campus Building Highlight -->
+                <rect x="230" y="165" width="170" height="125" rx="10" fill="#1D2618" stroke="#CCFF00" stroke-width="2" />
+                <rect x="440" y="165" width="130" height="125" rx="8" fill="#151B24" />
+
+                <!-- Roads -->
+                <line x1="0" y1="145" x2="600" y2="145" stroke="#263040" stroke-width="18" />
+                <line x1="0" y1="145" x2="600" y2="145" stroke="#CCFF00" stroke-width="1" stroke-dasharray="8 8" opacity="0.4" />
+                <line x1="210" y1="0" x2="210" y2="320" stroke="#263040" stroke-width="16" />
+                <line x1="420" y1="0" x2="420" y2="320" stroke="#263040" stroke-width="16" />
+
+                <!-- Street Labels -->
+                <text x="50" y="149" fill="#9CA3AF" font-size="10" font-family="Inter" font-weight="600">IRONWORKS BOULEVARD</text>
+                <text x="214" y="95" fill="#9CA3AF" font-size="9" font-family="Inter" transform="rotate(-90 214 95)">8TH AVENUE</text>
+                <text x="65" y="80" fill="#4B5563" font-size="11" font-family="Oswald">HUDSON RIVER PARK</text>
+                <text x="462" y="80" fill="#4B5563" font-size="11" font-family="Oswald">SUBWAY: A/C/E</text>
+
+                <!-- Pulsing Pin on Apex Iron -->
+                <circle cx="315" cy="222" r="24" fill="#CCFF00" opacity="0.18">
+                  <animate attributeName="r" values="14;28;14" dur="2.2s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="315" cy="222" r="8" fill="#CCFF00" />
+                <rect x="246" y="176" width="138" height="26" rx="6" fill="#0B0D10" stroke="#CCFF00" stroke-width="1" />
+                <text x="315" y="193" fill="#CCFF00" font-size="11" font-family="Oswald" font-weight="bold" text-anchor="middle">APEX IRON & ATHLETICS</text>
+                <text x="315" y="252" fill="#E5E7EB" font-size="10" font-family="Inter" text-anchor="middle">740 Ironworks Blvd</text>
+              </svg>
+            </div>
+
+            <div class="p-5 bg-surfaceLight/50 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-300">
+              <span><i class="fa-solid fa-square-parking text-volt mr-1.5"></i> Entrance to Garage on 8th Ave</span>
+              <span><i class="fa-solid fa-train-subway text-blaze mr-1.5"></i> 3-Min Walk from Canal St Express</span>
+            </div>
+          </div>
+
+          <!-- Contact Inquiry Form -->
+          <div class="lg:col-span-6 bg-surface border border-gray-800 rounded-2xl p-8">
+            <h3 class="text-2xl font-display font-bold uppercase text-white mb-2">SEND US A DIRECT MESSAGE</h3>
+            <p class="text-sm text-gray-400 mb-6">Request a complimentary 3-day trial pass, ask about corporate rates, or connect with a coach.</p>
+
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">Your Name *</label>
+                  <input type="text" id="contact-name" required placeholder="Alex Morgan" class="apex-input w-full px-4 py-3 rounded-xl text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">Email Address *</label>
+                  <input type="email" id="contact-email" required placeholder="alex@example.com" class="apex-input w-full px-4 py-3 rounded-xl text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">Inquiry Topic</label>
+                <select id="contact-subject" class="apex-input w-full px-4 py-3 rounded-xl text-sm">
+                  <option>Claim Free 3-Day All-Access Trial Pass</option>
+                  <option>1-on-1 Personal Training Consultation</option>
+                  <option>Membership & Corporate Wellness Plans</option>
+                  <option>Private Facility / Turf Rental</option>
+                  <option>General Question</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">Message *</label>
+                <textarea id="contact-message" rows="4" required placeholder="Tell us about your fitness goals or preferred visit time..." class="apex-input w-full px-4 py-3 rounded-xl text-sm"></textarea>
+              </div>
+
+              <div id="contact-feedback" class="hidden p-4 rounded-xl bg-volt/15 border border-volt text-volt text-sm font-medium"></div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-blaze hover:bg-blazeHover text-white font-display font-bold uppercase tracking-wider text-base transition">
+                Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== GLOBAL FOOTER ==================== -->
+  <footer class="bg-surface border-t border-gray-800 text-gray-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Col 1: Brand -->
+        <div class="space-y-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-volt flex items-center justify-center text-obsidian font-display font-bold text-xl">
+              <i class="fa-solid fa-dumbbell"></i>
+            </div>
+            <span class="font-display text-2xl font-bold tracking-wider text-white">APEX <span class="text-volt">IRON</span></span>
+          </div>
+          <p class="text-sm leading-relaxed">
+            25,000 sq. ft. high-performance strength, conditioning, and recovery campus engineered for athletes of every level.
+          </p>
+          <div class="flex space-x-3 pt-1">
+            <a href="#contact" onclick="navigateTo('contact')" class="w-9 h-9 rounded-lg bg-obsidian border border-gray-800 hover:border-volt hover:text-volt flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#contact" onclick="navigateTo('contact')" class="w-9 h-9 rounded-lg bg-obsidian border border-gray-800 hover:border-volt hover:text-volt flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#contact" onclick="navigateTo('contact')" class="w-9 h-9 rounded-lg bg-obsidian border border-gray-800 hover:border-volt hover:text-volt flex items-center justify-center transition"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: All 7 Pages Sitemap -->
+        <div>
+          <h4 class="font-display font-bold uppercase text-white tracking-wider text-lg mb-4">Site Navigation</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('home')" class="hover:text-volt transition">Home (index.html)</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-volt transition">About Club (about.html)</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-volt transition">Services & Classes (services.html)</button></li>
+            <li><button onclick="navigateTo('trainers')" class="hover:text-volt transition">Elite Trainers (trainers.html)</button></li>
+            <li><button onclick="navigateTo('membership')" class="hover:text-volt transition">Membership Plans (membership.html)</button></li>
+            <li><button onclick="navigateTo('join')" class="hover:text-volt transition">Join / Register (join.html)</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-volt transition">Contact & Map (contact.html)</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Core Programs -->
+        <div>
+          <h4 class="font-display font-bold uppercase text-white tracking-wider text-lg mb-4">Training Disciplines</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('services')" class="hover:text-volt transition">Olympic & Powerlifting</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-volt transition">HYROX & Turf Conditioning</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-volt transition">1-on-1 Personal Training</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-volt transition">Athletic Yoga & Mobility</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-volt transition">Contrast Cryo & Sauna Spa</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact & Hours -->
+        <div>
+          <h4 class="font-display font-bold uppercase text-white tracking-wider text-lg mb-4">Visit Campus</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><i class="fa-solid fa-location-dot text-volt mr-2"></i> 740 Ironworks Blvd, NY 10013</li>
+            <li><i class="fa-solid fa-phone text-blaze mr-2"></i> +1 (212) 555-0194</li>
+            <li><i class="fa-solid fa-envelope text-volt mr-2"></i> members@apexironclub.com</li>
+            <li class="pt-1 text-xs text-gray-300"><strong class="text-volt">Members:</strong> Open 24/7/365</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500">
+        <p>© 2026 APEX IRON & ATHLETICS LLC. All Rights Reserved.</p>
+        <p class="mt-2 sm:mt-0">Engineered for Peak Strength & Conditioning.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CUSTOM MODAL (Trainer Booking & Registration Receipt) ==================== -->
+  <div id="apex-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-gray-700 rounded-2xl max-w-lg w-full p-7 relative shadow-2xl">
+      <button onclick="closeModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-xl" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-content">
+        <!-- Dynamically injected modal HTML -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. DATA REPOSITORIES (Schedules & Trainers)
+    const weeklyClasses = [
+      { time: '06:00 AM – 07:00 AM', name: 'APEX Barbell Strength', category: 'Strength', days: 'Mon, Wed, Fri', coach: 'Victor Vance, CSCS' },
+      { time: '07:30 AM – 08:15 AM', name: 'HYROX Turf Engine', category: 'HIIT', days: 'Tue, Thu, Sat', coach: 'Darius Cole, USAW' },
+      { time: '09:30 AM – 10:30 AM', name: 'Athletic Mobility & Power Yoga', category: 'Mind & Body', days: 'Mon, Wed, Fri, Sun', coach: 'Elena Rostova, RYT-500' },
+      { time: '12:15 PM – 01:00 PM', name: 'MetCon 45 Express HIIT', category: 'HIIT', days: 'Mon – Fri', coach: 'Maya Lin, PhD' },
+      { time: '05:30 PM – 06:30 PM', name: 'Heavy Bag Boxing Conditioning', category: 'Cardio', days: 'Tue, Thu', coach: 'Andre "The Hammer" Silva' },
+      { time: '06:00 PM – 07:00 PM', name: 'Olympic Weightlifting Clinic', category: 'Strength', days: 'Mon, Wed', coach: 'Darius Cole, USAW' },
+      { time: '07:15 PM – 08:00 PM', name: 'Rhythm Climb Cycle & Sprint', category: 'Cardio', days: 'Mon, Wed, Fri', coach: 'Sienna Brooks, NASM' },
+      { time: '08:00 PM – 09:00 PM', name: 'Yin Deep Stretch & Breathwork', category: 'Mind & Body', days: 'Tue, Thu', coach: 'Elena Rostova, RYT-500' }
+    ];
+
+    const trainersData = [
+      {
+        name: 'Victor Vance',
+        role: 'Head of Strength & Powerlifting',
+        category: 'Strength',
+        certs: ['NSCA-CSCS', 'USAW-L2', '14 Yrs Exp'],
+        img: 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=800&q=80',
+        bio: 'Former Division-I strength coach specializing in maximal force production, barbell mechanics, and off-season athletic hypertrophy. Has coached 18 national-level powerlifters.'
+      },
+      {
+        name: 'Dr. Maya Lin',
+        role: 'Director of Conditioning & Sports Science',
+        category: 'Conditioning',
+        certs: ['PhD Exercise Phys', 'NASM-PES', '12 Yrs Exp'],
+        img: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=800&q=80',
+        bio: 'Co-founder of Apex Iron. Designs periodized VO2 max, lactate threshold, and HYROX endurance programs backed by metabolic telemetry and heart-rate zone science.'
+      },
+      {
+        name: 'Darius Cole',
+        role: 'Olympic Weightlifting & Athletic Turf Coach',
+        category: 'Strength',
+        certs: ['USAW National Coach', 'FMS-2', '10 Yrs Exp'],
+        img: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80',
+        bio: 'Specializes in explosive snatch and clean & jerk technique, vertical jump development, and multi-directional sprint acceleration for field and court athletes.'
+      },
+      {
+        name: 'Elena Rostova',
+        role: 'Lead Mobility & Athletic Yoga Specialist',
+        category: 'Mobility',
+        certs: ['RYT-500', 'FRCms Mobility', '9 Yrs Exp'],
+        img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80',
+        bio: 'Bridges heavy iron training with Functional Range Conditioning (FRC). Helps lifters and runners eliminate shoulder/hip impingement and master parasympathetic recovery.'
+      },
+      {
+        name: 'Andre Silva',
+        role: 'Combat Conditioning & Boxing Coach',
+        category: 'Conditioning',
+        certs: ['USA Boxing Coach', 'NASM-CPT', '11 Yrs Exp'],
+        img: 'https://images.unsplash.com/photo-1549476464-37392f717541?auto=format&fit=crop&w=800&q=80',
+        bio: 'Former Golden Gloves finalist delivering high-output heavy bag striking, footwork agility, and rotational core conditioning for rapid fat loss and mental grit.'
+      },
+      {
+        name: 'Sienna Brooks',
+        role: 'Body Recomposition & Sports Nutrition Coach',
+        category: 'Mobility',
+        certs: ['ISSN Sports Nutrition', 'NASM-CNC', '8 Yrs Exp'],
+        img: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80',
+        bio: 'Combines structured hypertrophy resistance training with sustainable macronutrient coaching to help busy professionals drop body fat without crash dieting.'
+      }
+    ];
+
+    const pageFileMap = {
+      home: 'index.html',
+      about: 'about.html',
+      services: 'services.html',
+      trainers: 'trainers.html',
+      membership: 'membership.html',
+      join: 'join.html',
+      contact: 'contact.html'
+    };
+
+    // 2. MULTI-PAGE ROUTING CONTROLLER
+    function navigateTo(pageId) {
+      if (!pageFileMap[pageId]) pageId = 'home';
+
+      // Hide all pages and show selected page
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.add('active');
+
+      // Update active file badge
+      const fileBadge = document.getElementById('active-file-badge');
+      if (fileBadge) fileBadge.textContent = pageFileMap[pageId];
+
+      // Update Desktop Navigation active styling
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.page === pageId) {
+          btn.classList.add('text-volt', 'bg-surfaceLight');
+          btn.classList.remove('text-gray-300');
+        } else {
+          btn.classList.remove('text-volt', 'bg-surfaceLight');
+          btn.classList.add('text-gray-300');
+        }
+      });
+
+      // Update Mobile Navigation active styling
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        if (btn.dataset.page === pageId) {
+          btn.classList.add('text-volt', 'bg-surfaceLight');
+          btn.classList.remove('text-gray-300');
+        } else {
+          btn.classList.remove('text-volt', 'bg-surfaceLight');
+          btn.classList.add('text-gray-300');
+        }
+      });
+
+      // Close mobile menu if open
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        document.getElementById('mobile-menu-icon').className = 'fa-solid fa-bars text-xl';
+      }
+
+      // Update URL hash cleanly without jumping
+      history.replaceState(null, '', `#${pageId}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        icon.className = 'fa-solid fa-xmark text-xl';
+      } else {
+        menu.classList.add('hidden');
+        icon.className = 'fa-solid fa-bars text-xl';
+      }
+    }
+
+    // 3. SERVICES SCHEDULE RENDER & FILTER
+    function renderSchedule(filterCat = 'All') {
+      const tbody = document.getElementById('schedule-table-body');
+      if (!tbody) return;
+
+      const filtered = filterCat === 'All'
+        ? weeklyClasses
+        : weeklyClasses.filter(c => c.category === filterCat);
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-surfaceLight/50 transition">
+          <td class="py-4 px-5 font-mono text-xs text-volt font-semibold">${item.time}</td>
+          <td class="py-4 px-5 font-bold text-white">${item.name}</td>
+          <td class="py-4 px-5">
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-obsidian border border-gray-700 text-gray-300">${item.category}</span>
+          </td>
+          <td class="py-4 px-5 text-gray-400 text-xs">${item.days}</td>
+          <td class="py-4 px-5 text-gray-300 text-xs">${item.coach}</td>
+          <td class="py-4 px-5">
+            <button onclick="openClassReserveModal('${item.name}', '${item.time}')" class="px-3 py-1.5 rounded-lg bg-volt/15 hover:bg-volt text-volt hover:text-obsidian font-bold text-xs uppercase tracking-wider transition">
+              Reserve Spot
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterSchedule(category) {
+      document.querySelectorAll('.sched-filter-btn').forEach(btn => {
+        if (btn.textContent.toLowerCase().includes(category.toLowerCase()) || (category === 'All' && btn.textContent.includes('All'))) {
+          btn.className = 'sched-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-volt text-obsidian transition';
+        } else {
+          btn.className = 'sched-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-surface border border-gray-700 text-gray-300 hover:text-white transition';
+        }
+      });
+      renderSchedule(category);
+    }
+
+    function scrollToSchedule(category) {
+      filterSchedule(category);
+      const anchor = document.getElementById('weekly-schedule-anchor');
+      if (anchor) anchor.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 4. TRAINERS RENDER & FILTER
+    function renderTrainers(filterCat = 'All') {
+      const grid = document.getElementById('trainers-grid');
+      if (!grid) return;
+
+      const list = filterCat === 'All'
+        ? trainersData
+        : trainersData.filter(t => t.category === filterCat);
+
+      grid.innerHTML = list.map(t => `
+        <div class="bg-surface border border-gray-800 hover:border-volt/60 rounded-2xl overflow-hidden flex flex-col justify-between transition group">
+          <div>
+            <div class="relative h-72 overflow-hidden bg-obsidian">
+              <img src="${t.img}"
+                   onerror="this.src='https://placehold.co/600x600/14181F/CCFF00?text=${encodeURIComponent(t.name)}'"
+                   alt="${t.name}"
+                   class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-4 flex flex-wrap gap-1.5">
+                ${t.certs.map(c => `<span class="px-2.5 py-0.5 rounded bg-obsidian/90 border border-gray-700 text-volt text-[11px] font-bold">${c}</span>`).join('')}
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="text-xs font-bold uppercase tracking-widest text-blaze">${t.role}</div>
+              <h3 class="text-2xl font-display font-bold uppercase text-white mt-1 mb-3">${t.name}</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">${t.bio}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openTrainerModal('${t.name}', '${t.role}')" class="w-full py-3 rounded-xl bg-surfaceLight hover:bg-volt hover:text-obsidian text-white font-display font-bold uppercase tracking-wider text-sm transition">
+              Book 1-on-1 Consultation <i class="fa-solid fa-calendar-check ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterTrainers(category) {
+      document.querySelectorAll('.trainer-filter-btn').forEach(btn => {
+        if (btn.textContent.toLowerCase().includes(category.toLowerCase()) || (category === 'All' && btn.textContent.includes('All'))) {
+          btn.className = 'trainer-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-volt text-obsidian transition';
+        } else {
+          btn.className = 'trainer-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian border border-gray-700 text-gray-300 hover:text-white transition';
+        }
+      });
+      renderTrainers(category);
+    }
+
+    // 5. MEMBERSHIP CALCULATOR & PLAN SYNC
+    function calculateMacros() {
+      const weight = parseFloat(document.getElementById('calc-weight').value) || 175;
+      const goal = document.getElementById('calc-goal').value;
+      let calories = Math.round(weight * 14);
+      if (goal === 'cut') calories -= 400;
+      if (goal === 'bulk') calories += 350;
+      const protein = Math.round(weight * 1.0);
+      document.getElementById('calc-result').innerHTML = `
+        <div class="text-xs text-gray-400">Target / Day</div>
+        <div class="font-display font-bold text-volt text-lg">${calories.toLocaleString()} kcal • ${protein}g P</div>
+      `;
+    }
+
+    function selectPlanAndRegister(planValue) {
+      navigateTo('join');
+      const select = document.getElementById('reg-plan');
+      if (select) {
+        select.value = planValue;
+        updateJoinSummary();
+      }
+    }
+
+    function updateJoinSummary() {
+      const select = document.getElementById('reg-plan');
+      const selectedOpt = select.options[select.selectedIndex];
+      const price = selectedOpt.getAttribute('data-price') || '$799.00';
+      const cycle = selectedOpt.getAttribute('data-cycle') || 'Billed Annually';
+
+      document.getElementById('summary-plan-name').textContent = select.value;
+      document.getElementById('summary-plan-cycle').textContent = cycle;
+      document.getElementById('summary-plan-price').textContent = price;
+      document.getElementById('summary-total-due').textContent = price;
+    }
+
+    // 6. JOIN REGISTRATION FORM SUBMISSION
+    function handleJoinSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const age = parseInt(document.getElementById('reg-age').value, 10);
+      const phone = document.getElementById('reg-phone').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const plan = document.getElementById('reg-plan').value;
+      const startDate = document.getElementById('reg-date').value;
+      const errorBox = document.getElementById('join-error-box');
+
+      if (!name || !phone || !email || !startDate || isNaN(age) || age < 16) {
+        errorBox.textContent = 'Please complete all required fields accurately (minimum member age is 16).';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      const memberId = 'APX-' + Math.floor(100000 + Math.random() * 900000);
+
+      showModal(`
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-full bg-volt/20 text-volt flex items-center justify-center text-3xl mx-auto mb-4">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-widest text-volt">Registration Confirmed</span>
+          <h3 class="text-3xl font-display font-bold uppercase text-white mt-1">WELCOME TO APEX, ${name.toUpperCase()}!</h3>
+          <p class="text-sm text-gray-400 mt-2">Your digital biometric pass and onboarding voucher have been sent to <strong class="text-white">${email}</strong>.</p>
+
+          <div class="bg-obsidian border border-gray-800 rounded-xl p-4 text-left text-sm space-y-2 my-5">
+            <div class="flex justify-between"><span class="text-gray-400">Member ID:</span><span class="font-mono font-bold text-volt">${memberId}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Selected Plan:</span><span class="text-white font-semibold">${plan}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Start Date:</span><span class="text-white">${startDate}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Phone / Age:</span><span class="text-white">${phone} (${age} yrs)</span></div>
+          </div>
+
+          <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-volt hover:bg-voltHover text-obsidian font-display font-bold uppercase tracking-wider text-sm transition">
+            Done & Return to Club
+          </button>
+        </div>
+      `);
+
+      document.getElementById('join-form').reset();
+      setDefaultStartDate();
+      updateJoinSummary();
+    }
+
+    // 7. CONTACT FORM SUBMISSION
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const subject = document.getElementById('contact-subject').value;
+      const feedback = document.getElementById('contact-feedback');
+
+      feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i> Thank you, <strong>${name}</strong>! Your inquiry regarding <em>"${subject}"</em> has been received. Our concierge team will respond within 2 hours.`;
+      feedback.classList.remove('hidden');
+      document.getElementById('contact-form').reset();
+    }
+
+    // 8. MODAL HELPERS
+    function openTrainerModal(trainerName, role) {
+      showModal(`
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-blaze">1-on-1 Assessment</span>
+          <h3 class="text-2xl font-display font-bold uppercase text-white mt-1">BOOK WITH ${trainerName.toUpperCase()}</h3>
+          <p class="text-xs text-gray-400 mb-4">${role}</p>
+          <form onsubmit="submitTrainerBooking(event, '${trainerName}')" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-300 mb-1">Your Full Name *</label>
+              <input type="text" required placeholder="Enter your name" class="apex-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-300 mb-1">Email or Phone *</label>
+              <input type="text" required placeholder="you@example.com or (555) 123-4567" class="apex-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-300 mb-1">Preferred Time Window</label>
+              <select class="apex-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                <option>Morning (6:00 AM – 11:00 AM)</option>
+                <option>Midday (11:00 AM – 4:00 PM)</option>
+                <option>Evening (4:00 PM – 8:30 PM)</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-3 mt-2 rounded-xl bg-volt hover:bg-voltHover text-obsidian font-display font-bold uppercase tracking-wider text-sm transition">
+              Confirm Free Strategy Call
+            </button>
+          </form>
+        </div>
+      `);
+    }
+
+    function submitTrainerBooking(e, trainerName) {
+      e.preventDefault();
+      showModal(`
+        <div class="text-center py-4">
+          <div class="w-14 h-14 rounded-full bg-volt/20 text-volt flex items-center justify-center text-2xl mx-auto mb-3">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <h3 class="text-2xl font-display font-bold uppercase text-white">CONSULTATION REQUESTED</h3>
+          <p class="text-sm text-gray-300 mt-2">Coach <strong class="text-volt">${trainerName}</strong> has received your consultation request and will reach out shortly to confirm your session time.</p>
+          <button onclick="closeModal()" class="mt-6 px-6 py-2.5 rounded-xl bg-volt text-obsidian font-display font-bold uppercase text-sm">Close</button>
+        </div>
+      `);
+    }
+
+    function openClassReserveModal(className, timeSlot) {
+      showModal(`
+        <div class="text-center py-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-volt">Class Drop-In / Member Pass</span>
+          <h3 class="text-2xl font-display font-bold uppercase text-white mt-1">${className}</h3>
+          <p class="text-sm text-gray-400 mt-1 mb-5">${timeSlot}</p>
+          <p class="text-xs text-gray-300 mb-6">Active members can check in via the Apex App, or new visitors can register below to claim a free class pass.</p>
+          <div class="flex gap-3 justify-center">
+            <button onclick="closeModal(); navigateTo('join');" class="px-6 py-3 rounded-xl bg-volt text-obsidian font-display font-bold uppercase text-sm">Register Now</button>
+            <button onclick="closeModal()" class="px-6 py-3 rounded-xl bg-surfaceLight text-white font-display font-bold uppercase text-sm">Close</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function showModal(html) {
+      const modal = document.getElementById('apex-modal');
+      document.getElementById('modal-content').innerHTML = html;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('apex-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setDefaultStartDate() {
+      const dateInput = document.getElementById('reg-date');
+      if (dateInput) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        dateInput.value = tomorrow.toISOString().split('T')[0];
+      }
+    }
+
+    // 9. INITIALIZE ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSchedule('All');
+      renderTrainers('All');
+      setDefaultStartDate();
+      updateJoinSummary();
+
+      // Check initial URL hash for deep linking
+      const initialHash = window.location.hash.replace('#', '');
+      if (initialHash && pageFileMap[initialHash]) {
+        navigateTo(initialHash);
+      }
+    });
+  </script>
+</body>
+</html>
